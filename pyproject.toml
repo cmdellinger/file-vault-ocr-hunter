@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-vault-ocr-hunter"
+version = "0.1.0"
+description = "Scan recovered files for FileVault 2 recovery keys using OCR"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0",
+    "tqdm>=4.60",
+    "pyobjc-core>=10.0",
+    "pyobjc-framework-Vision>=10.0",
+    "pyobjc-framework-Quartz>=10.0",
+]
+
+[project.optional-dependencies]
+tesseract = ["pytesseract>=0.3"]
+heic = ["pillow-heif>=0.16"]
+all = ["pytesseract>=0.3", "pillow-heif>=0.16"]
+
+[project.scripts]
+fv-hunter = "file_vault_ocr_hunter.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
